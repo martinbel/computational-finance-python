@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-Taking App</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- Marked.js for markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📝 Notes</h1>
+            <button id="new-note-btn" class="btn btn-primary">+ New Note</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Search -->
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search notes..." 
+                        class="search-input"
+                    >
+                </div>
+
+                <!-- Tags Filter -->
+                <div class="tags-section">
+                    <h3>Tags</h3>
+                    <div id="tags-list" class="tags-list">
+                        <!-- Tags will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Notes List -->
+                <div class="notes-list-section">
+                    <h3>All Notes</h3>
+                    <div id="notes-list" class="notes-list">
+                        <!-- Notes will be populated by JavaScript -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Note Editor/Viewer -->
+            <section class="note-panel">
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">📄</div>
+                    <h2>No Note Selected</h2>
+                    <p>Select a note from the list or create a new one</p>
+                </div>
+
+                <!-- Note Editor -->
+                <div id="note-editor" class="note-editor hidden">
+                    <div class="editor-header">
+                        <input 
+                            type="text" 
+                            id="note-title" 
+                            placeholder="Note title..." 
+                            class="note-title-input"
+                        >
+                        <div class="editor-actions">
+                            <button id="preview-btn" class="btn btn-secondary">Preview</button>
+                            <button id="save-btn" class="btn btn-primary">Save</button>
+                            <button id="delete-btn" class="btn btn-danger">Delete</button>
+                        </div>
+                    </div>
+
+                    <!-- Tags Input -->
+                    <div class="tags-input-container">
+                        <div id="note-tags" class="note-tags">
+                            <!-- Tag pills will be added here -->
+                        </div>
+                        <input 
+                            type="text" 
+                            id="tag-input" 
+                            placeholder="Add tag and press Enter..." 
+                            class="tag-input"
+                        >
+                    </div>
+
+                    <!-- Editor/Preview Toggle -->
+                    <div class="editor-content">
+                        <!-- Markdown Editor -->
+                        <div id="markdown-editor" class="markdown-editor">
+                            <textarea 
+                                id="note-content" 
+                                placeholder="Write your note in markdown..."
+                                class="note-content-textarea"
+                            ></textarea>
+                        </div>
+
+                        <!-- Markdown Preview -->
+                        <div id="markdown-preview" class="markdown-preview hidden">
+                            <!-- Rendered markdown will appear here -->
+                        </div>
+                    </div>
+
+                    <!-- Note Metadata -->
+                    <div class="note-metadata">
+                        <span id="note-created"></span>
+                        <span id="note-updated"></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="delete-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Delete Note</h3>
+            <p>Are you sure you want to delete this note? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancel-delete-btn" class="btn btn-secondary">Cancel</button>
+                <button id="confirm-delete-btn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/markdown.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
