@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Fix Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#gradient)"/>
+                    <path d="M20 10L25 15L20 20L15 15L20 10Z" fill="white"/>
+                    <path d="M20 20L25 25L20 30L15 25L20 20Z" fill="white" opacity="0.7"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" style="stop-color:#6366f1"/>
+                            <stop offset="100%" style="stop-color:#8b5cf6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>AI Code Fix Platform</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active">Code Analyzer</button>
+                <button class="nav-btn">History</button>
+                <button class="nav-btn">Settings</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Code Editor -->
+            <section class="editor-panel">
+                <div class="panel-header">
+                    <h2>Code Editor</h2>
+                    <div class="language-selector">
+                        <label for="language">Language:</label>
+                        <select id="language">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="csharp">C#</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <div class="line-numbers" id="lineNumbers"></div>
+                    <textarea id="codeEditor" class="code-editor" placeholder="Paste your code here...">def calculate_average(numbers):
+    total = 0
+    for num in numbers:
+        total += num
+    return total / len(numbers)
+
+# Test the function
+result = calculate_average([1, 2, 3, 4, 5])
+print(result)</textarea>
+                </div>
+                <div class="editor-actions">
+                    <button id="analyzeBtn" class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2L12.5 7.5L18 10L12.5 12.5L10 18L7.5 12.5L2 10L7.5 7.5L10 2Z" fill="currentColor"/>
+                        </svg>
+                        Analyze Code
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                </div>
+            </section>
+
+            <!-- Right Panel - Analysis Results -->
+            <section class="analysis-panel">
+                <div class="panel-header">
+                    <h2>AI Analysis</h2>
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Ready</span>
+                    </div>
+                </div>
+
+                <!-- Issues Section -->
+                <div class="issues-section">
+                    <h3>Detected Issues</h3>
+                    <div id="issuesList" class="issues-list">
+                        <div class="empty-state">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                                <circle cx="30" cy="30" r="25" stroke="#e5e7eb" stroke-width="2"/>
+                                <path d="M30 20V32M30 38V40" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                            <p>No issues detected yet</p>
+                            <p class="subtitle">Click "Analyze Code" to start</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggestions Section -->
+                <div class="suggestions-section">
+                    <h3>AI Suggestions</h3>
+                    <div id="suggestionsList" class="suggestions-list">
+                        <div class="empty-state">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                                <rect x="15" y="20" width="30" height="25" rx="2" stroke="#e5e7eb" stroke-width="2"/>
+                                <path d="M22 28H38M22 34H32" stroke="#9ca3af" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <p>No suggestions available</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metrics Section -->
+                <div class="metrics-section">
+                    <h3>Code Metrics</h3>
+                    <div id="metricsDisplay" class="metrics-display">
+                        <div class="metric-card">
+                            <span class="metric-label">Lines</span>
+                            <span class="metric-value" id="metricLines">0</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Complexity</span>
+                            <span class="metric-value" id="metricComplexity">-</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Quality Score</span>
+                            <span class="metric-value" id="metricQuality">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal for Fix Preview -->
+        <div id="fixModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Fix Preview</h3>
+                    <button class="modal-close" id="modalClose">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="diff-container">
+                        <div class="diff-section">
+                            <h4>Before</h4>
+                            <pre id="diffBefore"></pre>
+                        </div>
+                        <div class="diff-section">
+                            <h4>After</h4>
+                            <pre id="diffAfter"></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="applyFixBtn" class="btn btn-primary">Apply Fix</button>
+                    <button id="cancelFixBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <p>AI is analyzing your code...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
